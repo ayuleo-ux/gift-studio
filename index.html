@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Studio 🎁</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--tg-theme-bg-color, #fff);
+    color: var(--tg-theme-text-color, #111);
+  }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 20px; opacity: .7; }
+  label { display: block; font-weight: 600; margin: 16px 0 6px; }
+  select, input, textarea {
+    width: 100%; padding: 12px; font-size: 16px;
+    border: 1px solid var(--tg-theme-hint-color, #ccc);
+    border-radius: 10px;
+    background: var(--tg-theme-secondary-bg-color, #f7f7f7);
+    color: inherit;
+  }
+  textarea { min-height: 90px; resize: vertical; }
+  small { opacity: .65; }
+  button {
+    width: 100%; margin-top: 24px; padding: 15px;
+    font-size: 17px; font-weight: 700; border: 0; border-radius: 12px;
+    background: var(--tg-theme-button-color, #2481cc);
+    color: var(--tg-theme-button-text-color, #fff);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <h1>🎁 Gift Studio</h1>
+  <p class="sub">ልዩ virtual gift ይፍጠሩ / Create a custom virtual gift</p>
+
+  <label for="type">ዓይነት / Type</label>
+  <select id="type">
+    <option>Graduation</option>
+    <option>Romance</option>
+    <option>Friendship</option>
+  </select>
+
+  <label for="name">ለማን ነው? / Recipient name</label>
+  <input id="name" maxlength="120" placeholder="ስም / Name">
+
+  <label for="message">መልእክት / Message</label>
+  <textarea id="message" maxlength="1000" placeholder="መልእክትዎን ይጻፉ..."></textarea>
+
+  <label for="photos">የፎቶ linkዎች / Photo links</label>
+  <textarea id="photos" placeholder="አንድ link በአንድ መስመር (እስከ 12)"></textarea>
+  <small id="photoCount">0 / 12</small>
+
+  <label for="music">ሙዚቃ MP3 link (Dropbox)</label>
+  <input id="music" placeholder="https://www.dropbox.com/...">
+
+  <button id="submit" type="button">ላክ / Send draft</button>
+
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  function dropboxDirect(u) {
+    u = (u || "").trim();
+    if (!u) return "";
+    try {
+      const url = new URL(u);
+      if (url.hostname.endsWith("dropbox.com")) {
+        url.hostname = "dl.dropboxusercontent.com";
+        url.searchParams.delete("dl");
+        url.searchParams.set("raw", "1"); // keep rlkey: new Dropbox links need it
+      }
+      return url.toString();
+    } catch (e) {
+      return u;
+    }
+  }
+
+  function photoLinks() {
+    return document.getElementById("photos").value
+      .split(/[\s,]+/)
+      .map(dropboxDirect)
+      .filter((u) => u.startsWith("http"))
+      .slice(0, 12); // max 12 photo links
+  }
+
+  document.getElementById("photos").addEventListener("input", () => {
+    document.getElementById("photoCount").textContent =
+      photoLinks().length + " / 12";
+  });
+
+  document.getElementById("submit").addEventListener("click", () => {
+    const name = document.getElementById("name").value.trim();
+    const message = document.getElementById("message").value.trim();
+    if (!name || !message) {
+      const msg = "ስም እና መልእክት ያስፈልጋል / Name and message are required";
+      if (tg) tg.showAlert(msg); else alert(msg);
+      return;
+    }
+
+    // Short keys keep the payload under Telegram's 4096-byte sendData limit.
+    const payload = JSON.stringify({
+      t: document.getElementById("type").value,
+      n: name,
+      m: message,
+      p: photoLinks(),
+      mu: dropboxDirect(document.getElementById("music").value),
+    });
+
+    if (new Blob([payload]).size > 4000) {
+      const msg = "Linkዎች በጣም ረጅም ናቸው / Too much data, የፎቶ link ይቀንሱ";
+      if (tg) tg.showAlert(msg); else alert(msg);
+      return;
+    }
+    if (!tg || !tg.initData) {
+      alert("ይህን ገጽ ከ Telegram bot ውስጥ ይክፈቱ / Open this page from the Telegram bot");
+      return;
+    }
+    // sendData only works when the Mini App was opened from the
+    // reply-keyboard web_app button in bot.py.
+    tg.sendData(payload);
+    tg.close();
+  });
+</script>
+</body>
+</html>
