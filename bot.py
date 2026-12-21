@@ -180,9 +180,14 @@ def notify_admin(d):
         })
         if result:
             _send_draft_photos(d)
-            return
-    send(ADMIN_ID, text, reply_markup=admin_keyboard(d["id"]))
+            return True
+    result = send(ADMIN_ID, text, reply_markup=admin_keyboard(d["id"]))
+    if not result:
+        print(f"[admin] FAILED to notify ADMIN_ID={ADMIN_ID} about draft {d['id']}. "
+              "Check ADMIN_ID in .env and that the admin has pressed /start on the bot.")
+        return False
     _send_draft_photos(d)
+    return True
 
 
 def _send_draft_photos(d):
@@ -301,10 +306,17 @@ def handle_text(user, text):
         sessions.pop(user_id, None)
         send(user_id, "ተሰርዟል። / Cancelled. /start")
         return
+    if text.startswith("/myid"):
+        send(user_id, f"Your Telegram ID: {user_id}\n"
+                      f"Bot ADMIN_ID: {ADMIN_ID}\n"
+                      + ("✅ Match: you are the admin." if user_id == ADMIN_ID
+                         else "❌ No match: put your ID as ADMIN_ID in .env"))
+        return
     if text.startswith("/pending") and user_id == ADMIN_ID:
         pending = [d for d in drafts.values() if d["status"] == "pending_admin"]
-        send(user_id, f"Pending drafts: {len(pending)}" +
-             "".join(f"\n- {d['id']} user {d['user_id']} {d.get('type')}" for d in pending))
+        send(user_id, f"Pending drafts: {len(pending)}")
+        for d in pending:  # resend each with Approve/Reject buttons
+            notify_admin(d)
         return
 
     if session and session.get("step") == "payment":
