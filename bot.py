@@ -150,7 +150,9 @@ def summary(d):
         f"Type: {d.get('type') or '-'}",
         f"For: {d.get('name') or '-'}",
         f"Message: {d.get('message') or '-'}",
-        f"Photos ({len(photos)}): " + ("\n".join(photos) if photos else "-"),
+        f"Photo links ({len(photos)}): " + ("\n".join(photos) if photos else "-"),
+        f"Uploaded photos: {len(d.get('photo_file_ids') or [])} "
+        f"(file_ids in drafts.json)",
         f"Music: {d.get('music') or '-'}",
         f"From user: {d['user_id']} (@{d.get('username') or '-'})",
         "Trial: FREE (first draft)" if d.get("is_free") else "Trial: PAID draft",
@@ -177,8 +179,16 @@ def notify_admin(d):
             "reply_markup": json.dumps(admin_keyboard(d["id"])),
         })
         if result:
+            _send_draft_photos(d)
             return
     send(ADMIN_ID, text, reply_markup=admin_keyboard(d["id"]))
+    _send_draft_photos(d)
+
+
+def _send_draft_photos(d):
+    for file_id in d.get("photo_file_ids") or []:
+        api("sendPhoto", {"chat_id": ADMIN_ID, "photo": file_id,
+                          "caption": f"Draft {d['id']} photo"})
 
 
 # ---------------------------------------------------------------- draft flow
@@ -203,6 +213,7 @@ def create_draft(user, data):
         "name": str(data.get("name") or data.get("n") or "")[:120],
         "message": str(data.get("message") or data.get("m") or "")[:1000],
         "photos": clean_links(data.get("photos") or data.get("p") or []),
+        "photo_file_ids": list(data.get("photo_file_ids") or [])[:MAX_PHOTOS],
         "music": dropbox_direct(str(data.get("music") or data.get("mu") or ""))[:500] or None,
         "is_free": free_trial_available(user_id),
         "payment_proof": None,
@@ -312,9 +323,14 @@ def handle_text(user, text):
     elif step == "message":
         data["message"] = text[:1000]
         session["step"] = "photos"
-        send(user_id, f"እስከ {MAX_PHOTOS} የፎቶ link ይላኩ (አንድ በአንድ መስመር) ወይም 'skip':")
+        send(user_id, f"ፎቶዎችን በቀጥታ ይላኩ (እስከ {MAX_PHOTOS})፣ ወይም የፎቶ link ይላኩ።\n"
+                      "ሲጨርሱ 'done' ይጻፉ፣ ፎቶ ከሌለ 'skip':")
     elif step == "photos":
-        data["photos"] = [] if text.lower() == "skip" else clean_links(text)
+        if text.lower() in ("skip", "done"):
+            data.setdefault("photos", [])
+            data.setdefault("photo_file_ids", [])
+        else:
+            data["photos"] = clean_links(text)
         session["step"] = "music"
         send(user_id, "የሙዚቃ (MP3) link ይላኩ ወይም 'skip':")
     elif step == "music":
@@ -323,6 +339,23 @@ def handle_text(user, text):
         create_draft(user, data)
     else:
         send_start(user_id)
+
+
+def handle_photo(user, file_id):
+    """A normal photo: gift photo during intake, payment receipt otherwise."""
+    user_id = user["id"]
+    session = sessions.get(user_id)
+    if session and session.get("step") == "photos":
+        data = session.setdefault("data", {})
+        ids = data.setdefault("photo_file_ids", [])
+        if len(ids) >= MAX_PHOTOS:
+            send(user_id, f"ከፍተኛው {MAX_PHOTOS} ፎቶ ነው። 'done' ይጻፉ።")
+            return
+        ids.append(file_id)
+        send(user_id, f"📷 ፎቶ {len(ids)}/{MAX_PHOTOS} ደርሷል። "
+                      "ሌላ ፎቶ ይላኩ ወይም 'done' ይጻፉ።")
+        return
+    attach_payment(user_id, photo_id=file_id)
 
 
 def handle_webapp_data(user, raw):
@@ -394,8 +427,8 @@ def handle_update(update):
     if "web_app_data" in message:
         handle_webapp_data(user, message["web_app_data"].get("data", ""))
     elif "photo" in message:
-        # largest photo size is last; a photo outside intake = payment receipt
-        attach_payment(user["id"], photo_id=message["photo"][-1]["file_id"])
+        # largest photo size is last
+        handle_photo(user, message["photo"][-1]["file_id"])
     elif "text" in message:
         handle_text(user, message["text"].strip())
 
