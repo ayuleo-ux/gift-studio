@@ -70,6 +70,20 @@
   .preview .p-type { color: #ffd76a; font-weight: 800; letter-spacing: 1px; font-size: 12px; text-transform: uppercase; }
   .preview .p-name { font-size: 24px; font-weight: 800; margin: 6px 0; }
   .preview .p-msg { opacity: .92; line-height: 1.5; }
+  .frames { display: flex; gap: 10px; justify-content: center; margin: 16px 0 4px; }
+  .frame {
+    width: 76px; height: 96px; border-radius: 12px; display: grid; place-items: center;
+    font-size: 34px; border: 3px solid rgba(255,255,255,.85);
+    box-shadow: 0 8px 20px rgba(0,0,0,.35);
+  }
+  .frame:nth-child(1) { transform: rotate(-6deg); background: linear-gradient(160deg,#f6c453,#b97a0f); }
+  .frame:nth-child(2) { transform: translateY(-8px); background: linear-gradient(160deg,#ff8fb5,#c2185b); }
+  .frame:nth-child(3) { transform: rotate(6deg); background: linear-gradient(160deg,#4fd1c5,#0b6e7a); }
+  .music-bar {
+    margin: 14px auto 0; max-width: 280px; padding: 9px 14px; border-radius: 999px;
+    background: rgba(0,0,0,.35); font-size: 13px;
+  }
+  .sample-note { font-size: 12px; opacity: .75; margin-top: 10px; }
   button {
     width: 100%; margin-top: 22px; padding: 16px; font-size: 17px; font-weight: 800;
     border: 0; border-radius: 14px; cursor: pointer; color: #2a1454;
@@ -125,8 +139,15 @@
   <div class="preview">
     <div class="p-icon" id="pIcon">🎓</div>
     <div class="p-type" id="pType">Graduation</div>
-    <div class="p-name" id="pName">ስምዎ እዚህ ይታያል</div>
-    <div class="p-msg" id="pMsg">መልእክትዎ እዚህ ይታያል…</div>
+    <div class="frames">
+      <div class="frame" id="f1">🎓</div>
+      <div class="frame" id="f2">📸</div>
+      <div class="frame" id="f3">🌟</div>
+    </div>
+    <div class="p-name" id="pName">Abebe</div>
+    <div class="p-msg" id="pMsg">Congratulations Abebe! 🎓 ዛሬ የድካምህ ፍሬ አየህ። ኩራት ነህ!</div>
+    <div class="music-bar">🎵 Sample music playing…</div>
+    <div class="sample-note" id="pNote">ይህ sample ነው — የእርስዎ ፎቶና መልእክት እዚህ ይገባል</div>
   </div>
 
   <button id="submit" type="button">🎁 Draft ላክ / Send draft</button>
@@ -148,13 +169,29 @@
     });
   });
 
+  const samples = {
+    Graduation: { name: "Abebe", frames: ["🎓", "📸", "🌟"],
+      msg: "Congratulations Abebe! 🎓 ዛሬ የድካምህ ፍሬ አየህ። ኩራት ነህ!" },
+    Romance: { name: "Hanna", frames: ["💖", "🌹", "💑"],
+      msg: "Hanna፣ አንቺ የልቤ ብርሃን ነሽ ❤️ Happy anniversary!" },
+    Friendship: { name: "Samuel", frames: ["🤝", "😄", "⭐"],
+      msg: "Samuel፣ አንተ ምርጥ ጓደኛ ነህ! ለሁሉም ነገር አመሰግናለሁ 🙏" },
+  };
+
   function updatePreview() {
+    const s = samples[chosen.type];
+    const myName = document.getElementById("name").value.trim();
+    const myMsg = document.getElementById("message").value.trim();
     document.getElementById("pIcon").textContent = icons[chosen.type];
     document.getElementById("pType").textContent = chosen.type;
-    document.getElementById("pName").textContent =
-      document.getElementById("name").value.trim() || "ስምዎ እዚህ ይታያል";
-    document.getElementById("pMsg").textContent =
-      document.getElementById("message").value.trim() || "መልእክትዎ እዚህ ይታያል…";
+    document.getElementById("f1").textContent = s.frames[0];
+    document.getElementById("f2").textContent = s.frames[1];
+    document.getElementById("f3").textContent = s.frames[2];
+    document.getElementById("pName").textContent = myName || s.name;
+    document.getElementById("pMsg").textContent = myMsg || s.msg;
+    document.getElementById("pNote").textContent = (myName || myMsg)
+      ? "ይህ የእርስዎ preview ነው ✨"
+      : "ይህ sample ነው — የእርስዎ ፎቶና መልእክት እዚህ ይገባል";
   }
   ["name", "message"].forEach((id) =>
     document.getElementById(id).addEventListener("input", updatePreview));
