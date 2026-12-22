@@ -6,63 +6,158 @@
 <title>Gift Studio 🎁</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; margin: 0; }
   body {
-    margin: 0; padding: 20px;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: var(--tg-theme-bg-color, #fff);
-    color: var(--tg-theme-text-color, #111);
+    background: linear-gradient(160deg, #14102e 0%, #2a1454 55%, #4a1042 100%);
+    color: #fff; min-height: 100vh; padding: 22px 18px 40px;
   }
-  h1 { font-size: 24px; margin: 0 0 4px; }
-  p.sub { margin: 0 0 20px; opacity: .7; }
-  label { display: block; font-weight: 600; margin: 16px 0 6px; }
-  select, input, textarea {
-    width: 100%; padding: 12px; font-size: 16px;
-    border: 1px solid var(--tg-theme-hint-color, #ccc);
-    border-radius: 10px;
-    background: var(--tg-theme-secondary-bg-color, #f7f7f7);
-    color: inherit;
+  .hero { text-align: center; padding: 14px 0 6px; }
+  .hero .gift { font-size: 54px; animation: float 3s ease-in-out infinite; display: inline-block; }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(-3deg);} 50% { transform: translateY(-10px) rotate(3deg);} }
+  h1 { font-size: 30px; letter-spacing: .5px; }
+  h1 span { background: linear-gradient(90deg,#ffd76a,#ff7ac6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { opacity: .85; margin-top: 6px; font-size: 15px; }
+  .free {
+    display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 999px;
+    background: rgba(255,215,106,.16); border: 1px solid rgba(255,215,106,.55);
+    color: #ffd76a; font-weight: 700; font-size: 13px;
   }
-  textarea { min-height: 90px; resize: vertical; }
-  small { opacity: .65; }
+  h2 { font-size: 18px; margin: 26px 0 12px; }
+  .samples { display: grid; gap: 14px; }
+  .sample {
+    border-radius: 18px; padding: 18px; cursor: pointer; position: relative; overflow: hidden;
+    border: 2px solid transparent; transition: transform .15s, border-color .15s;
+  }
+  .sample:active { transform: scale(.98); }
+  .sample.selected { border-color: #ffd76a; box-shadow: 0 0 0 3px rgba(255,215,106,.25); }
+  .sample .icon { font-size: 38px; }
+  .sample h3 { font-size: 19px; margin: 8px 0 4px; }
+  .sample p { font-size: 14px; opacity: .92; line-height: 1.45; }
+  .sample .tag {
+    position: absolute; top: 14px; right: 14px; font-size: 11px; font-weight: 800;
+    padding: 4px 9px; border-radius: 999px; background: rgba(0,0,0,.35);
+  }
+  .grad { background: linear-gradient(135deg,#8a5a00,#d99a16 55%,#5c3a00); }
+  .grad .ring {
+    width: 74px; height: 74px; border-radius: 50%; margin-bottom: 6px;
+    border: 4px dashed rgba(255,255,255,.75); display: grid; place-items: center;
+    font-size: 34px; animation: spin 14s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg);} }
+  .romance { background: linear-gradient(135deg,#7a0f3d,#d6336c 60%,#8e1e5a); }
+  .friend { background: linear-gradient(135deg,#065a60,#0e9594 60%,#0b3d5c); }
+  .hearts { font-size: 20px; letter-spacing: 6px; animation: float 2.6s ease-in-out infinite; display: inline-block; }
+  .card {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+    border-radius: 18px; padding: 18px; backdrop-filter: blur(6px);
+  }
+  label { display: block; font-weight: 700; margin: 16px 0 6px; font-size: 14px; }
+  label:first-child { margin-top: 0; }
+  input, textarea {
+    width: 100%; padding: 13px; font-size: 16px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.28); color: #fff;
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,.55); }
+  textarea { min-height: 84px; resize: vertical; }
+  small { opacity: .75; }
+  .preview {
+    margin-top: 18px; border-radius: 18px; padding: 22px; text-align: center;
+    background: linear-gradient(135deg,#2a1454,#4a1042);
+    border: 1px dashed rgba(255,215,106,.6);
+  }
+  .preview .p-icon { font-size: 42px; }
+  .preview .p-type { color: #ffd76a; font-weight: 800; letter-spacing: 1px; font-size: 12px; text-transform: uppercase; }
+  .preview .p-name { font-size: 24px; font-weight: 800; margin: 6px 0; }
+  .preview .p-msg { opacity: .92; line-height: 1.5; }
   button {
-    width: 100%; margin-top: 24px; padding: 15px;
-    font-size: 17px; font-weight: 700; border: 0; border-radius: 12px;
-    background: var(--tg-theme-button-color, #2481cc);
-    color: var(--tg-theme-button-text-color, #fff);
-    cursor: pointer;
+    width: 100%; margin-top: 22px; padding: 16px; font-size: 17px; font-weight: 800;
+    border: 0; border-radius: 14px; cursor: pointer; color: #2a1454;
+    background: linear-gradient(90deg,#ffd76a,#ff7ac6);
   }
+  .foot { text-align: center; opacity: .65; font-size: 12px; margin-top: 16px; }
 </style>
 </head>
 <body>
-  <h1>🎁 Gift Studio</h1>
-  <p class="sub">ልዩ virtual gift ይፍጠሩ / Create a custom virtual gift</p>
+  <div class="hero">
+    <div class="gift">🎁</div>
+    <h1>Gift <span>Studio</span></h1>
+    <p class="sub">ለሚወዱት ሰው ልዩ virtual gift ይላኩ<br>Send a beautiful virtual gift to someone you love</p>
+    <div class="free">🎉 መጀመሪያ 1 FREE trial draft</div>
+  </div>
 
-  <label for="type">ዓይነት / Type</label>
-  <select id="type">
-    <option>Graduation</option>
-    <option>Romance</option>
-    <option>Friendship</option>
-  </select>
+  <h2>1️⃣ Sample ይምረጡ / Choose a sample</h2>
+  <div class="samples">
+    <div class="sample grad selected" data-type="Graduation" data-template="gold-360">
+      <div class="tag">3D / 360°</div>
+      <div class="ring">🎓</div>
+      <h3>Graduation</h3>
+      <p>የወርቅ 3D/360° ገጽ፣ ፎቶዎችዎ በሚሽከረከር ring ውስጥ፣ ከሙዚቃ ጋር። ለምረቃ ቀን ፍጹም ስጦታ።</p>
+    </div>
+    <div class="sample romance" data-type="Romance" data-template="hearts">
+      <div class="tag">❤️ LOVE</div>
+      <span class="hearts">💖💗💖</span>
+      <h3>Romance</h3>
+      <p>የፍቅር ገጽ በልብ animation፣ ፎቶዎችዎና የፍቅር መልእክትዎ፣ ከሚወዱት ሙዚቃ ጋር።</p>
+    </div>
+    <div class="sample friend" data-type="Friendship" data-template="stars">
+      <div class="tag">⭐ FUN</div>
+      <div class="icon">🤝</div>
+      <h3>Friendship</h3>
+      <p>ለጓደኛዎ አስደሳች ገጽ፣ የጋራ ፎቶዎችና ትዝታዎች፣ በኮከብ animation።</p>
+    </div>
+  </div>
 
-  <label for="name">ለማን ነው? / Recipient name</label>
-  <input id="name" maxlength="120" placeholder="ስም / Name">
+  <h2>2️⃣ ዝርዝርዎን ይሙሉ / Your details</h2>
+  <div class="card">
+    <label for="name">ለማን ነው? / Recipient name</label>
+    <input id="name" maxlength="120" placeholder="ስም / Name">
+    <label for="message">መልእክት / Message</label>
+    <textarea id="message" maxlength="1000" placeholder="መልእክትዎን ይጻፉ..."></textarea>
+    <label for="photos">የፎቶ linkዎች / Photo links</label>
+    <textarea id="photos" placeholder="አንድ link በአንድ መስመር (እስከ 12)"></textarea>
+    <small id="photoCount">0 / 12</small>
+    <label for="music">ሙዚቃ MP3 link (Dropbox)</label>
+    <input id="music" placeholder="https://www.dropbox.com/...">
+  </div>
 
-  <label for="message">መልእክት / Message</label>
-  <textarea id="message" maxlength="1000" placeholder="መልእክትዎን ይጻፉ..."></textarea>
+  <h2>3️⃣ Preview</h2>
+  <div class="preview">
+    <div class="p-icon" id="pIcon">🎓</div>
+    <div class="p-type" id="pType">Graduation</div>
+    <div class="p-name" id="pName">ስምዎ እዚህ ይታያል</div>
+    <div class="p-msg" id="pMsg">መልእክትዎ እዚህ ይታያል…</div>
+  </div>
 
-  <label for="photos">የፎቶ linkዎች / Photo links</label>
-  <textarea id="photos" placeholder="አንድ link በአንድ መስመር (እስከ 12)"></textarea>
-  <small id="photoCount">0 / 12</small>
-
-  <label for="music">ሙዚቃ MP3 link (Dropbox)</label>
-  <input id="music" placeholder="https://www.dropbox.com/...">
-
-  <button id="submit" type="button">ላክ / Send draft</button>
+  <button id="submit" type="button">🎁 Draft ላክ / Send draft</button>
+  <p class="foot">@Virtualgiftstudio_bot</p>
 
 <script>
   const tg = window.Telegram && window.Telegram.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
+
+  let chosen = { type: "Graduation", template: "gold-360" };
+  const icons = { Graduation: "🎓", Romance: "💖", Friendship: "🤝" };
+
+  document.querySelectorAll(".sample").forEach((el) => {
+    el.addEventListener("click", () => {
+      document.querySelectorAll(".sample").forEach((s) => s.classList.remove("selected"));
+      el.classList.add("selected");
+      chosen = { type: el.dataset.type, template: el.dataset.template };
+      updatePreview();
+    });
+  });
+
+  function updatePreview() {
+    document.getElementById("pIcon").textContent = icons[chosen.type];
+    document.getElementById("pType").textContent = chosen.type;
+    document.getElementById("pName").textContent =
+      document.getElementById("name").value.trim() || "ስምዎ እዚህ ይታያል";
+    document.getElementById("pMsg").textContent =
+      document.getElementById("message").value.trim() || "መልእክትዎ እዚህ ይታያል…";
+  }
+  ["name", "message"].forEach((id) =>
+    document.getElementById(id).addEventListener("input", updatePreview));
 
   function dropboxDirect(u) {
     u = (u || "").trim();
@@ -72,25 +167,19 @@
       if (url.hostname.endsWith("dropbox.com")) {
         url.hostname = "dl.dropboxusercontent.com";
         url.searchParams.delete("dl");
-        url.searchParams.set("raw", "1"); // keep rlkey: new Dropbox links need it
+        url.searchParams.set("raw", "1"); // keep rlkey
       }
       return url.toString();
-    } catch (e) {
-      return u;
-    }
+    } catch (e) { return u; }
   }
 
   function photoLinks() {
     return document.getElementById("photos").value
-      .split(/[\s,]+/)
-      .map(dropboxDirect)
-      .filter((u) => u.startsWith("http"))
-      .slice(0, 12); // max 12 photo links
+      .split(/[\s,]+/).map(dropboxDirect)
+      .filter((u) => u.startsWith("http")).slice(0, 12);
   }
-
   document.getElementById("photos").addEventListener("input", () => {
-    document.getElementById("photoCount").textContent =
-      photoLinks().length + " / 12";
+    document.getElementById("photoCount").textContent = photoLinks().length + " / 12";
   });
 
   document.getElementById("submit").addEventListener("click", () => {
@@ -101,16 +190,11 @@
       if (tg) tg.showAlert(msg); else alert(msg);
       return;
     }
-
-    // Short keys keep the payload under Telegram's 4096-byte sendData limit.
     const payload = JSON.stringify({
-      t: document.getElementById("type").value,
-      n: name,
-      m: message,
+      t: chosen.type, tp: chosen.template, n: name, m: message,
       p: photoLinks(),
       mu: dropboxDirect(document.getElementById("music").value),
     });
-
     if (new Blob([payload]).size > 4000) {
       const msg = "Linkዎች በጣም ረጅም ናቸው / Too much data, የፎቶ link ይቀንሱ";
       if (tg) tg.showAlert(msg); else alert(msg);
@@ -120,8 +204,6 @@
       alert("ይህን ገጽ ከ Telegram bot ውስጥ ይክፈቱ / Open this page from the Telegram bot");
       return;
     }
-    // sendData only works when the Mini App was opened from the
-    // reply-keyboard web_app button in bot.py.
     tg.sendData(payload);
     tg.close();
   });

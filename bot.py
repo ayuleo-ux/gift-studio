@@ -147,7 +147,7 @@ def summary(d):
     photos = d.get("photos") or []
     lines = [
         f"🎁 Gift Studio draft {d['id']}",
-        f"Type: {d.get('type') or '-'}",
+        f"Type: {d.get('type') or '-'} (template: {d.get('template') or '-'})",
         f"For: {d.get('name') or '-'}",
         f"Message: {d.get('message') or '-'}",
         f"Photo links ({len(photos)}): " + ("\n".join(photos) if photos else "-"),
@@ -215,6 +215,7 @@ def create_draft(user, data):
         "user_id": user_id,
         "username": user.get("username"),
         "type": str(data.get("type") or data.get("t") or "")[:40],
+        "template": str(data.get("template") or data.get("tp") or "")[:40],
         "name": str(data.get("name") or data.get("n") or "")[:120],
         "message": str(data.get("message") or data.get("m") or "")[:1000],
         "photos": clean_links(data.get("photos") or data.get("p") or []),
@@ -301,6 +302,15 @@ def handle_text(user, text):
         return
     if text.startswith("/new"):
         start_intake(user_id)
+        return
+    if text.startswith("/samples"):
+        send(user_id,
+             "🎁 Gift Studio samples\n\n"
+             "🎓 Graduation — የወርቅ 3D/360° ገጽ ከፎቶ ring እና ሙዚቃ ጋር\n"
+             "💖 Romance — የፍቅር ገጽ በልብ animation\n"
+             "🤝 Friendship — ለጓደኛ አስደሳች ገጽ በኮከብ animation\n\n"
+             f"Sampleዎቹን Mini App ውስጥ ይመልከቱ: {WEBAPP_URL}\n"
+             "መጀመሪያ 1 FREE trial draft አለዎት። /new ብለው ይጀምሩ።")
         return
     if text.startswith("/cancel"):
         sessions.pop(user_id, None)
