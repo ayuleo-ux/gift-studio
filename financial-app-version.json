@@ -1,7 +1,1 @@
-{
-  "versionCode": 17,
-  "versionName": "17.0",
-  "downloadUrl": "https://muse.ai/files/1522157654318135/1691920282715762/0p8go9umyjl5woarzf6ld41z/AyuFinancialApp-v17.apk",
-  "notesAm": "✅ አስፈላጊ እርማት፦ የተሳሳቱ ድግግሞሽ accountዎች (የሌላ ሰው ቁጥር account ሆኖ የተፈጠሩ) ራሳቸው ይጸዳሉ፣ እውነተኛ ጠቅላላ balance ይመለሳል። ባንኮች በgrid ተደራጅተዋል። appውን ስትከፍት messageዎች እንደገና ይነበባሉ፤ ትንሽ ሊወስድ ይችላል። PIN፣ profile እና በእጅ ያስገባኸው አይነኩም። በላዩ install አድርግ፣ uninstall አታድርግ።",
-  "notesEn": "✅ Important fix: false duplicate accounts (created from other people's account numbers in transfer SMS) are cleaned automatically and your real total balance is restored. Banks are now arranged in a grid. Messages are re-read on first open; it may take a little while. PIN, profile and manual entries are untouched. Install on top, do not uninstall."
-}
+{"downloadUrl":"https://muse.ai/files/1522157654318135/2472817550190467/69dh4lei0ugb56ncmqvmywv7/AyuFinancialApp-v18.apk","notesAm":"👤 አዲስ፦ ምዝገባ እና መግቢያ — አዲስ ተጠቃሚ ስሙን አስገብቶ የ4 አሀዝ PIN ይፈጥራል፤ ቀጥሎ ስሙ በመግቢያ ገጽ ላይ ታይቶ PIN ወይም የጣት አሻራ አስገብቶ ይገባል። አሁን የምትጠቀም ከሆነ እንደገና register አትደረግም፤ PINህ፣ profileህ እና መረጃህ እንደነበሩ ይቀራሉ። ስም እና PIN ስልክህ ውስጥ ብቻ ይቀመጣሉ፣ አይላኩም። በላዩ install አድርግ፣ uninstall አታድርግ።","notesEn":"👤 New: registration and login — new users enter their name and create a 4-digit PIN; after that their name shows on the login screen and they enter with PIN or fingerprint. Existing users are not re-registered; your PIN, profile and data stay exactly as they are. Name and PIN stay only on your phone and are never sent. Install on top, do not uninstall.","versionCode":18,"versionName":"18.0"}
