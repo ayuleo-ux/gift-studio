@@ -1,7 +1,7 @@
 {
-  "versionCode": 16,
-  "versionName": "16.0",
-  "downloadUrl": "https://muse.ai/files/1522157654318135/1183896781235692/3ht2ild7ip3r7mfbbyc6irm8/AyuFinancialApp-v16.apk",
-  "notesAm": "🏦 Awash Bank message አሁን ይነበባል — ቀደም ሲል ያመለጡ messageዎች appውን ስትከፍት እንደገና ተነብበው Awash account ይመጣል።",
-  "notesEn": "🏦 Awash Bank messages now read correctly — previously missed messages are re-read on open and the Awash account appears."
+  "downloadUrl": "https://muse.ai/files/1522157654318135/1155473530693988/rnh12bbfts3tlwd9p89xnshe/AyuFinancialApp-v17.apk",
+  "notesAm": "✅ አስፈላጊ እርማት፦ የተሳሳቱ ድግግሞሽ accountዎች (የሌላ ሰው ቁጥር account ሆኖ የተፈጠሩ) ራሳቸው ይጸዳሉ፣ እውነተኛ ጠቅላላ balance ይመለሳል። appውን ስትከፍት messageዎች እንደገና ይነበባሉ፤ ትንሽ ሊወስድ ይችላል። PIN፣ profile እና በእጅ ያስገባኸው አይነኩም። በላዩ install አድርግ፣ uninstall አታድርግ።",
+  "notesEn": "✅ Important fix: false duplicate accounts (created from other people's account numbers in transfer SMS) are cleaned automatically and your real total balance is restored. Messages are re-read on first open; it may take a little while. PIN, profile and manual entries are untouched. Install on top, do not uninstall.",
+  "versionCode": 17,
+  "versionName": "17.0"
 }
