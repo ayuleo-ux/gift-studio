@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayu Financial App — Download</title>
+<meta name="description" content="ሁሉም ባንኮችህ በአንድ ቦታ — Ayu Financial App free Android download. Ethiopian bank balances, income and expense in one place.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a0a;color:#f5f0e1;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{max-width:460px;width:100%;text-align:center;background:linear-gradient(160deg,#161616,#0d0d0d);border:1px solid #3a2f14;border-radius:24px;padding:40px 28px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .coin{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#d4af37 55%,#8a6d1f);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#1a1405;box-shadow:0 8px 28px rgba(212,175,55,.35)}
+  h1{font-size:28px;margin-bottom:6px}
+  h1 .gold{color:#d4af37}
+  .sub{color:#cbbd8f;font-size:17px;margin-bottom:22px}
+  ul{list-style:none;text-align:left;margin:0 auto 26px;max-width:320px;font-size:16px;line-height:2}
+  ul li::before{content:"✅ "}
+  button{width:100%;padding:18px;font-size:19px;font-weight:700;border:none;border-radius:16px;background:linear-gradient(180deg,#f0d060,#d4af37);color:#1a1405;cursor:pointer}
+  button:active{transform:scale(.98)}
+  button:disabled{opacity:.6}
+  .ver{margin-top:14px;color:#8f8465;font-size:14px}
+  .steps{margin-top:26px;text-align:left;font-size:15px;line-height:1.9;color:#d8cfb2;border-top:1px solid #2a2412;padding-top:18px}
+  .steps b{color:#d4af37}
+  .en{margin-top:18px;color:#8f8465;font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="coin">A</div>
+  <h1><span class="gold">Ayu</span> Financial App</h1>
+  <div class="sub">ሁሉም ባንኮችህ በአንድ ቦታ</div>
+  <ul>
+    <li>እውነተኛ balance</li>
+    <li>ገቢ እና ወጪ</li>
+    <li>ስም + የ4 አሀዝ PIN login</li>
+    <li>አማርኛ / English</li>
+  </ul>
+  <button id="dl">⬇️ Download v19 (ነጻ)</button>
+  <div class="ver">Version 19.0 · Android · 0.8 MB</div>
+  <div class="steps">
+    <b>እንዴት install ይደረጋል?</b><br>
+    1. ከላይ ያለውን Download ጫን<br>
+    2. የወረደውን file ክፈት → Install<br>
+    3. ስምህን አስገብተህ የ4 አሀዝ PIN ፍጠር<br>
+    4. SMS permission ስጥ — appው የባንክ messageዎችን አንብቦ balance ያሳያል<br><br>
+    🔒 dataህ በስልክህ ውስጥ ብቻ ይቀራል። update ሲኖር app ውስጥ ራሱ ይነግርሃል።
+  </div>
+  <div class="en">Ayu Financial App reads your bank SMS on your phone to show all your Ethiopian bank balances, income and expenses in one place. Your data never leaves your phone. Protected by your 4-digit PIN.</div>
+</div>
+<script>
+document.getElementById('dl').addEventListener('click', async function(){
+  var btn=this; btn.disabled=true; btn.textContent='⏳ እየወረደ ነው…';
+  try{
+    var r=await fetch('AyuFinancialApp-v19.apk.b64');
+    if(!r.ok) throw new Error(r.status);
+    var t=(await r.text()).replace(/\s+/g,'');
+    var bin=atob(t), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    var blob=new Blob([bytes],{type:'application/vnd.android.package-archive'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='AyuFinancialApp-v19.apk';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    btn.textContent='✅ ወርዷል — fileውን ክፈተህ install አድርግ';
+  }catch(e){
+    btn.textContent='❌ አልተሳካም — እንደገና ሞክር';
+  }
+  btn.disabled=false;
+});
+</script>
+</body>
+</html>
