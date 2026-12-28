@@ -1,5 +1,5 @@
 {
-  "downloadUrl": "https://ayuleo-ux.github.io/gift-studio/financial-app/",
+  "downloadUrl": "https://ayuleo-ux.github.io/ayu-financial-app/",
   "notesAm": "🧮 Calculator ተስተካክሏል — ቁጥር ስትነካ ገጹ አይብለጨልጭም (flicker የለም)፣ ቁጥሮቹ በቀንም በሌሊትም በግልጽ ይታያሉ፣ designም አዲስ ጥቁር+ወርቅ ሆኗል። የdialog ጽሑፎችም በግልጽ እንዲታዩ ተስተካክለዋል። በላዩ install አድርግ፣ uninstall አታድርግ፤ PINህ እና መረጃህ ይቀራሉ።",
   "notesEn": "🧮 Calculator fixed — no flickering when you tap keys, keys clearly readable in Day and Night mode, new black+gold design. Dialog text readable in both modes too. Install on top, do not uninstall; your PIN and data stay.",
   "versionCode": 19,
